@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Aagman - Udaipur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { margin:0; font-family: Arial; }
+
+header {
+background:#111;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+nav {
+background:#222;
+padding:10px;
+text-align:center;
+}
+
+nav a {
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.slider {
+position:relative;
+height:320px;
+overflow:hidden;
+}
+
+.slide {
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1s;
+}
+
+.overlay {
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.overlay h2 {
+font-size:30px;
+margin:0;
+}
+
+.section {
+padding:30px;
+text-align:center;
+}
+
+.cards {
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card {
+border:1px solid #ddd;
+margin:15px;
+padding:20px;
+width:260px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.btn {
+background:#e74c3c;
+color:white;
+padding:10px 20px;
+border-radius:6px;
+text-decoration:none;
+display:inline-block;
+margin-top:10px;
+}
+
+.gallery img {
+width:280px;
+margin:10px;
+border-radius:10px;
+}
+
+footer {
+background:#111;
+color:white;
+text-align:center;
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🏨 Hotel Aagman
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1599661046289-e31897846e41')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1588412079929-790b9f593d8e')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1613553507747-5f8d62ad5904')"></div>
+
+<div class="overlay">
+<h2>Welcome to Hotel Aagman</h2>
+<p>Comfortable & Affordable Stay in Udaipur</p>
+<a class="btn" onclick="bookRoom()">Book on WhatsApp</a>
+</div>
+
+</div>
+
+<!-- ROOMS -->
+<div class="section" id="rooms">
+<h2>Our Rooms</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Standard Room</h3>
+<p>Comfortable stay</p>
+<p><b>₹800 / night</b></p>
+<a class="btn" onclick="bookSpecific('Standard Room')">Book Now</a>
+</div>
+
+<div class="card">
+<h3>Deluxe Room</h3>
+<p>Spacious & premium</p>
+<p><b>₹1200 / night</b></p>
+<a class="btn" onclick="bookSpecific('Deluxe Room')">Book Now</a>
+</div>
+
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="section" id="gallery">
+<h2>Gallery</h2>
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+<h2>Contact</h2>
+
+<p>Gayatri Enclave, Shilp Nagar,<br>
+Savina Banswara Road,<br>
+Near Savina Police Station,<br>
+Titardi, Udaipur – 313001</p>
+
+<a class="btn" href="https://maps.app.goo.gl/f1ACHNMtQgSdr2C26">Get Directions</a>
+<br><br>
+<a class="btn" href="tel:+918591582343">Call Now</a>
+
+</div>
+
+<footer>
+© Hotel Aagman
+</footer>
+
+<script>
+let index = 0;
+let slides = document.getElementsByClassName("slide");
+
+function showSlides() {
+for (let i = 0; i < slides.length; i++) {
+slides[i].style.opacity = "0";
+}
+index++;
+if (index > slides.length) { index = 1 }
+slides[index-1].style.opacity = "1";
+setTimeout(showSlides, 3500);
+}
+showSlides();
+
+// General booking
+function bookRoom() {
+let date = prompt("Enter Check-in Date (DD/MM/YYYY):");
+let room = prompt("Enter Room Type (Standard / Deluxe):");
+
+let message = "Hello, I want to book a " + room + " at Hotel Aagman on " + date;
+window.open("https://wa.me/918591582343?text=" + encodeURIComponent(message));
+}
+
+// Specific room booking
+function bookSpecific(room) {
+let date = prompt("Enter Check-in Date (DD/MM/YYYY):");
+
+let message = "Hello, I want to book a " + room + " at Hotel Aagman on " + date;
+window.open("https://wa.me/918591582343?text=" + encodeURIComponent(message));
+}
+</script>
+
+</body>
+</html>
